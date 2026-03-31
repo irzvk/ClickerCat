@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clicker</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Game</h1>
+
+<p>Points: <%= user.points %></p>
+<p>Click value: <%= user.clickValue %></p>
+<p>Auto per second: <%= user.autoClickPerSecond %></p>
+<p>Level: <%= user.level || 1 %></p>
+
+<img id="cat" src="/images/idle.png">
+
+<br><br>
+
+<form method="POST" action="/game/click" onsubmit="clickAnim();">
+    <button type="submit">Click</button>
+</form>
+
+<form method="POST" action="/game/upgrade" onsubmit="clickAnim();">
+    <button type="submit">Upgrade (10)</button>
+</form>
+
+<br>
+
+<a href="/login">Logout</a>
+
+<script>
+function clickAnim() {
+    const img = document.getElementById('cat');
+    
+    img.src = '/images/click.png';
+    
+    img.style.transform = "scale(2.0)";
+
+    setTimeout(() => {
+        img.src = '/images/click.png';
+        img.style.transform = "scale(1)";
+    }, 150);
+}
+</script>
+
+</body>
+</html>
